@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Salón Línia – kadernícke služby, strihy, farbenie a spoločenské účesy.">
+  <title>Salón Línia | Krása, ktorá má svoj štýl</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #28211f; --muted: #746964; --cream: #eee5dc; --paper: #f7f1eb;
+      --rose: #bd8074; --rose-dark: #89584f; --line: #dfd1c6; --sage: #8d9785;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: "DM Sans", sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1160px, calc(100% - 44px)); margin: auto; }
+    header { position: absolute; z-index: 5; top: 0; left: 0; width: 100%; color: white; }
+    .nav { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-family: "Playfair Display", serif; font-size: 30px; letter-spacing: .04em; }
+    .brand span { color: #e4b7aa; }
+    nav { display: flex; align-items: center; gap: 30px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+    nav a { opacity: .9; transition: opacity .2s; } nav a:hover { opacity: .65; }
+    .nav-cta { border: 1px solid #ffffff99; padding: 12px 18px; border-radius: 2px; }
+    .hero { min-height: 690px; display: flex; align-items: center; color: white; position: relative; overflow: hidden;
+      background: linear-gradient(90deg, rgba(28,24,22,.77), rgba(28,24,22,.25)), url("https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=2000&q=85") center 42%/cover; }
+    .hero-content { padding: 145px 0 95px; max-width: 650px; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .22em; font-size: 11px; font-weight: 700; color: #e7bdb0; }
+    h1, h2, h3 { font-family: "Playfair Display", serif; font-weight: 500; }
+    h1 { font-size: clamp(48px, 7vw, 82px); line-height: 1.04; margin: 20px 0; }
+    .hero p { color: #f0e9e4; max-width: 480px; line-height: 1.8; font-size: 16px; }
+    .btn { display: inline-block; margin-top: 25px; padding: 15px 25px; background: var(--rose); color: white; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; transition: background .2s, transform .2s; }
+    .btn:hover { background: var(--rose-dark); transform: translateY(-2px); }
+    .intro { padding: 86px 0; text-align: center; background: var(--cream); }
+    .intro h2, .section-heading h2 { font-size: clamp(34px, 4vw, 48px); margin: 12px 0 18px; }
+    .intro p { max-width: 650px; margin: auto; color: var(--muted); line-height: 1.9; }
+    .services { padding: 100px 0; }
+    .section-heading { text-align: center; margin-bottom: 48px; }
+    .section-heading p { color: var(--muted); margin: 0; }
+    .service-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px 70px; }
+    .service-group h3 { font-size: 26px; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin: 0 0 8px; }
+    .price-row { display: flex; justify-content: space-between; align-items: baseline; gap: 15px; padding: 10px 0; border-bottom: 1px dashed #e9e1d9; font-size: 14px; }
+    .price-row span:first-child { color: #5f5953; }
+    .price-row strong { white-space: nowrap; font-size: 14px; font-weight: 600; }
+    .gallery { padding: 88px 0 100px; background: var(--cream); }
+    .gallery-grid { display: grid; grid-template-columns: 1.1fr .9fr .9fr; grid-template-rows: 230px 230px; gap: 15px; }
+    .gallery-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .gallery-grid .tall { grid-row: span 2; }
+    .gallery-grid .wide { grid-column: span 2; }
+    .about { padding: 100px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .about-photo { min-height: 440px; background: url("https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1100&q=85") center/cover; }
+    .about h2 { font-size: 44px; margin: 12px 0 20px; }
+    .about p { color: var(--muted); line-height: 1.9; }
+    .contact { background: #302b27; color: white; padding: 80px 0; text-align: center; }
+    .contact h2 { font-size: 44px; margin: 12px 0; }
+    .contact p { color: #d6cec7; line-height: 1.8; }
+    .contact-details { display: flex; justify-content: center; flex-wrap: wrap; gap: 40px; margin-top: 28px; }
+    .contact-details div { min-width: 160px; }
+    .contact-details small { display: block; color: #c9a69c; text-transform: uppercase; letter-spacing: .15em; margin-bottom: 8px; }
+    footer { padding: 24px; text-align: center; color: #8b837c; font-size: 12px; background: #272320; }
+    @media (max-width: 760px) {
+      .nav { min-height: 75px; } nav { gap: 13px; font-size: 10px; } nav a:not(.nav-cta) { display: none; }
+      .hero { min-height: 610px; background-position: 58% center; }
+      .hero-content { padding-top: 120px; }
+      .service-grid, .about { grid-template-columns: 1fr; gap: 35px; }
+      .services, .about { padding: 70px 0; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 190px 190px 190px; }
+      .gallery-grid .tall { grid-row: span 2; }
+      .gallery-grid .wide { grid-column: span 1; }
+      .about-photo { min-height: 320px; }
+      .contact-details { gap: 25px; }
+    }
+
+    /* Editorial details and richer color blocks */
+    body { background: var(--paper); }
+    .hero { min-height: 740px; background-image:
+      linear-gradient(90deg, rgba(30,22,22,.86) 0%, rgba(39,27,26,.62) 48%, rgba(39,27,26,.12) 100%),
+      url("https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=2000&q=85"); }
+    .hero:after { content: ""; position: absolute; width: 390px; height: 390px; border: 1px solid rgba(255,255,255,.25);
+      border-radius: 50%; right: 7%; bottom: -210px; box-shadow: 0 0 0 35px rgba(255,255,255,.035), 0 0 0 70px rgba(255,255,255,.025); }
+    .hero-content { position: relative; z-index: 1; }
+    .hero h1 { text-shadow: 0 5px 25px rgba(0,0,0,.18); }
+    .hero .btn, .btn { box-shadow: 0 10px 24px rgba(113,69,60,.18); }
+    .intro { position: relative; overflow: hidden; background: #e7d8ce; }
+    .intro:before, .intro:after { content: "L"; position: absolute; font-family: "Playfair Display",serif; font-size: 260px;
+      line-height: 1; color: rgba(145,91,79,.09); top: -50px; }
+    .intro:before { left: 3%; transform: rotate(-12deg); }
+    .intro:after { content: "✳"; right: 5%; top: 20px; font-size: 150px; color: rgba(145,91,79,.12); }
+    .intro .wrap { position: relative; z-index: 1; }
+    .services { background: #f7f1eb; }
+    .section-heading .eyebrow, .about .eyebrow { color: var(--rose-dark); }
+    .service-grid { gap: 24px; }
+    .service-group { background: #fffaf5; border: 1px solid #e8dcd2; padding: 27px 28px 24px;
+      box-shadow: 0 14px 35px rgba(76,54,44,.055); position: relative; overflow: hidden; }
+    .service-group:before { content: ""; position: absolute; width: 95px; height: 95px; border-radius: 50%;
+      right: -40px; top: -42px; background: #ead8cf; opacity: .6; }
+    .service-group h3 { position: relative; color: #87594f; font-size: 25px; }
+    .price-row { position: relative; border-bottom-color: #eee4dc; }
+    .price-row strong { color: #8e5d53; }
+    .gallery { background: #d9c4b8; position: relative; overflow: hidden; }
+    .gallery .section-heading p { color: #655650; }
+    .gallery-grid { gap: 13px; }
+    .gallery-grid img { filter: saturate(.82); transition: transform .5s ease, filter .5s ease; }
+    .gallery-grid img:hover { transform: scale(1.035); filter: saturate(1.08); }
+    .gallery-grid { overflow: hidden; }
+    .about { position: relative; }
+    .about-photo { position: relative; box-shadow: 18px 18px 0 #e7d8ce; }
+    .about h2 { color: #80554c; }
+    .contact { background:
+      radial-gradient(circle at 15% 15%, rgba(197,139,125,.22), transparent 28%),
+      radial-gradient(circle at 90% 85%, rgba(197,139,125,.16), transparent 30%),
+      #302623; position: relative; overflow: hidden; }
+    .contact:before { content: ""; position: absolute; width: 420px; height: 420px; border: 1px solid rgba(255,255,255,.12);
+      border-radius: 50%; top: -280px; left: calc(50% - 210px); box-shadow: 0 0 0 28px rgba(255,255,255,.025), 0 0 0 58px rgba(255,255,255,.02); }
+    .contact .wrap { position: relative; }
+    .contact-details div { padding: 19px 28px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.045); }
+    footer { letter-spacing: .04em; }
+    @media (max-width: 760px) {
+      .hero { min-height: 660px; }
+      .intro:before { left: -20px; font-size: 180px; }
+      .intro:after { right: -15px; font-size: 105px; }
+      .service-group { padding: 22px 19px; }
+      .about-photo { box-shadow: 10px 10px 0 #e7d8ce; }
+    }
+
+
+/* Kontaktný formulár */
+.contact-form {
+  max-width: 680px;
+  margin: 55px auto 0;
+  padding: 38px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.16);
+  text-align: left;
+}
+
+.contact-form h3 {
+  text-align: center;
+  font-size: 30px;
+  margin: 0 0 12px;
+}
+
+.contact-form .form-intro {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.form-field {
+  margin-bottom: 18px;
+}
+
+.form-field.full {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #e4b7aa;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 14px;
+  background: rgba(255,255,255,.09);
+  border: 1px solid rgba(255,255,255,.25);
+  color: white;
+  font: inherit;
+  outline: none;
+  border-radius: 2px;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: #d49b8e;
+}
+
+.form-field select option {
+  color: #28211f;
+  background: white;
+}
+
+.form-field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: #c9bbb3;
+}
+
+.contact-form .btn {
+  border: 0;
+  cursor: pointer;
+  width: 100%;
+  font-family: inherit;
+}
+
+@media (max-width: 600px) {
+  .contact-form {
+    padding: 24px 18px;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+			
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">SALÓN <span>LÍNIA</span></a>
+      <nav>
+        <a href="#sluzby">Služby a cenník</a>
+        <a href="#galeria">Inšpirácia</a>
+        <a href="#kontakt" class="nav-cta">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-content">
+          <div class="eyebrow">Salón krásy • Tyršovo nábrežie 11</div>
+          <h1>Krása, ktorá<br>má svoj štýl.</h1>
+          <p>Doprajte svojim vlasom starostlivosť, ktorá podčiarkne vašu osobnosť. Strihy, farbenie aj účesy na výnimočné príležitosti v príjemnom prostredí Salóna Línia.</p>
+          <a class="btn" href="#sluzby">Pozrieť cenník</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro">
+      <div class="wrap">
+        <div class="eyebrow">Vitajte v Salóne Línia</div>
+        <h2>Váš štýl. Vaše vlasy. Vaša línia.</h2>
+        <p>Za každým krásnym účesom je cit pre detail a individuálny prístup. Či túžite po sviežom strihu, novej farbe alebo slávnostnom účese, radi sa postaráme o to, aby ste sa cítili skvelo.</p>
+      </div>
+    </section>
+
+    <section class="services" id="sluzby">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="eyebrow">✦ Ponuka služieb</div>
+          <h2>Cenník</h2>
+          <p>Prehľad služieb a cien v eurách.</p>
+        </div>
+        <div class="service-grid">
+          <div class="service-group">
+            <h3>Strihanie</h3>
+            <div class="price-row"><span>Strihanie, krátke vlasy</span><strong>7,50 €</strong></div>
+            <div class="price-row"><span>Strihanie, polodlhé vlasy</span><strong>8,50 €</strong></div>
+            <div class="price-row"><span>Strihanie, dlhé vlasy</span><strong>9,50 €</strong></div>
+            <div class="price-row"><span>Pánsky strih so strojčekom</span><strong>6,50 €</strong></div>
+            <div class="price-row"><span>Pánsky strih so stroj. a nožn.</span><strong>7,50 €</strong></div>
+            <div class="price-row"><span>Pánsky strih s nožnicami</span><strong>8,00 €</strong></div>
+            <div class="price-row"><span>Pánsky strih, husté vlasy</span><strong>8,50 €</strong></div>
+            <div class="price-row"><span>Strih so vzormi</span><strong>7,00 €</strong></div>
+            <div class="price-row"><span>Číro</span><strong>5,00 €</strong></div>
+            <div class="price-row"><span>Čiary k strihu (za čiaru)</span><strong>0,40 €</strong></div>
+            <div class="price-row"><span>Ofina</span><strong>3,50 €</strong></div>
+            <div class="price-row"><span>Strih, brada</span><strong>3,50 €</strong></div>
+            <div class="price-row"><span>Obočie, fúzy, brada – úprava</span><strong>0,40 €</strong></div>
+          </div>
+
+          <div class="service-group">
+            <h3>Farbenie a melír</h3>
+            <div class="price-row"><span>Farba, krátke vlasy, proces</span><strong>9,00 €</strong></div>
+            <div class="price-row"><span>Farba, polodl. vlasy, proces</span><strong>11,00 €</strong></div>
+            <div class="price-row"><span>Farba, dlhé vlasy, proces</span><strong>14,00 €</strong></div>
+            <div class="price-row"><span>Farbenie (10 g)</span><strong>2,00 €</strong></div>
+            <div class="price-row"><span>Melír (10 g)</span><strong>1,20 €</strong></div>
+            <div class="price-row"><span>Melírovanie (15 min)</span><strong>6,50 €</strong></div>
+            <div class="price-row"><span>Tónovanie (10 g)</span><strong>3,25 €</strong></div>
+            <div class="price-row"><span>Umývanie pri farbení</span><strong>2,50 €</strong></div>
+            <div class="price-row"><span>Umývanie pri farbení, dlhé vlasy</span><strong>3,00 €</strong></div>
+          </div>
+
+          <div class="service-group">
+            <h3>Úprava a styling</h3>
+            <div class="price-row"><span>Fúkaná, krátke vlasy</span><strong>7,50 €</strong></div>
+            <div class="price-row"><span>Fúkaná, polodlhé vlasy</span><strong>8,70 €</strong></div>
+            <div class="price-row"><span>Fúkaná, dlhé vlasy</span><strong>10,00 €</strong></div>
+            <div class="price-row"><span>Vodová, krátke vlasy</span><strong>6,50 €</strong></div>
+            <div class="price-row"><span>Vodová, polodlhé vlasy</span><strong>8,70 €</strong></div>
+            <div class="price-row"><span>Vodová, dlhé vlasy</span><strong>11,00 €</strong></div>
+            <div class="price-row"><span>Žehlenie</span><strong>8,00 €</strong></div>
+            <div class="price-row"><span>Žehlenie na kučeravo</span><strong>17,50 €</strong></div>
+            <div class="price-row"><span>Sušenie, krátke vlasy</span><strong>3,00 €</strong></div>
+            <div class="price-row"><span>Sušenie, dlhé vlasy</span><strong>5,00 €</strong></div>
+            <div class="price-row"><span>Presušenie</span><strong>1,00 €</strong></div>
+            <div class="price-row"><span>Umývanie</span><strong>2,00 €</strong></div>
+            <div class="price-row"><span>Umývanie, dlhé vlasy</span><strong>3,00 €</strong></div>
+          </div>
+
+          <div class="service-group">
+            <h3>Účesy a starostlivosť</h3>
+            <div class="price-row"><span>Svadobný účes</span><strong>30,00 €</strong></div>
+            <div class="price-row"><span>Večerný účes</span><strong>30,00 €</strong></div>
+            <div class="price-row"><span>Spol. účes jednoduchý</span><strong>25,00 €</strong></div>
+            <div class="price-row"><span>Trvalá</span><strong>14,50 €</strong></div>
+            <div class="price-row"><span>Objemová trvalá</span><strong>14,50 €</strong></div>
+            <div class="price-row"><span>Zábal</span><strong>3,50 €</strong></div>
+            <div class="price-row"><span>Balzam</span><strong>1,50 €</strong></div>
+            <div class="price-row"><span>Vlasový krém</span><strong>1,50 €</strong></div>
+            <div class="price-row"><span>Lak</span><strong>1,50 €</strong></div>
+            <div class="price-row"><span>Tužidlo</span><strong>1,50 €</strong></div>
+            <div class="price-row"><span>Sponky (10 kusov)</span><strong>1,50 €</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery" id="galeria">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="eyebrow">✦ Nájdite svoj look</div>
+          <h2>Inšpirácia pre vaše vlasy</h2>
+          <p>Od prirodzených vĺn až po elegantné spoločenské účesy.</p>
+        </div>
+        <div class="gallery-grid">
+          <img class="tall" src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=900&q=85" alt="Dlhé upravené vlasy">
+          <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=85" alt="Moderný kadernícky styling">
+          <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=800&q=85" alt="Elegantný účes">
+          <img class="wide" src="https://images.unsplash.com/photo-1519697947-2e5e6f4a1f2b?auto=format&fit=crop&w=1000&q=85" alt="Starostlivosť o vlasy">
+        </div>
+      </div>
+    </section>
+
+    <section class="about">
+      <div class="wrap" style="display:contents">
+        <div class="about-photo" role="img" aria-label="Kadernícky salón"></div>
+        <div>
+          <div class="eyebrow">Osobný prístup</div>
+          <h2>Paulína Babicová</h2>
+          <p>V Salóne Línia veríme, že dobrý účes dokáže rozžiariť celý deň. Tešíme sa na vašu návštevu a na spoločné hľadanie účesu, v ktorom sa budete cítiť sami sebou.</p>
+          <a class="btn" href="#kontakt">Nájdete nás</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="kontakt">
+      <div class="wrap">
+        <div class="eyebrow">Tešíme sa na vás</div>
+        <h2>Navštívte Salón Línia</h2>
+        <p>Paulína Babicová</p>
+        <div class="contact-details">
+          <div><small>Adresa</small>Tyršovo nábrežie 11</div>
+          <div><small>Salón</small>Salón Línia</div>
+        </div>
+
+<form class="contact-form"
+      action="https://formsubmit.co/hedrei23@gmail.com"
+      method="POST">
+
+  <h3>Objednajte sa na návštevu</h3>
+
+  <p class="form-intro">
+    Napíšte nám a dohodneme si termín, ktorý vám bude vyhovovať.
+  </p>
+
+  <input type="hidden" name="_subject"
+         value="Nová objednávka – Salón Línia">
+
+  <input type="hidden" name="_template" value="table">
+
+  <input type="hidden" name="_next"
+         value="https://formsubmit.co/thank-you">
+
+  <!-- Ochrana pred spamom -->
+  <input type="text" name="_honey"
+         style="display:none" tabindex="-1"
+         autocomplete="off">
+
+  <div class="form-grid">
+
+    <div class="form-field">
+      <label for="meno">Meno a priezvisko *</label>
+      <input type="text" id="meno" name="Meno"
+             placeholder="Vaše meno" required>
+    </div>
+
+    <div class="form-field">
+      <label for="telefon">Telefón *</label>
+      <input type="tel" id="telefon" name="Telefón"
+             placeholder="+421..." required>
+    </div>
+
+    <div class="form-field">
+      <label for="email">E-mail *</label>
+      <input type="email" id="email" name="email"
+             placeholder="vas@email.sk" required>
+    </div>
+
+    <div class="form-field">
+      <label for="sluzba">Požadovaná služba *</label>
+      <select id="sluzba" name="Požadovaná služba" required>
+        <option value="">Vyberte službu</option>
+        <option>Strihanie</option>
+        <option>Farbenie a melír</option>
+        <option>Fúkaná a styling</option>
+        <option>Svadobný účes</option>
+        <option>Spoločenský účes</option>
+        <option>Iné</option>
+      </select>
+    </div>
+
+    <div class="form-field full">
+      <label for="datum">Preferovaný dátum návštevy</label>
+      <input type="date" id="datum" name="Preferovaný dátum">
+    </div>
+
+    <div class="form-field full">
+      <label for="sprava">Poznámka alebo správa</label>
+      <textarea id="sprava" name="Správa"
+        placeholder="Napíšte nám vaše požiadavky..."></textarea>
+    </div>
+
+  </div>
+
+  <button type="submit" class="btn">
+    Odoslať objednávku
+  </button>
+
+</form>
+
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Tyr%C5%A1ovo+n%C3%A1bre%C5%BEie+11" target="_blank" rel="noopener">Otvoriť mapu</a>
+      </div>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> Salón Línia · Paulína Babicová</footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
